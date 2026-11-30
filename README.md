@@ -7,7 +7,7 @@ An analytical solution is compared with a 1D finite element model.
 - Axisymmetric, generalised plane strain: u(r), axial strain e0, twist k
 - Perfectly bonded, linear elastic, cylindrically orthotropic layers
 - Ply angle measured from the cylinder axis (90 deg = hoop)
-- Away from end effects; no thermal loads or failure prediction
+- Away from end effects; uniform cool-down and first-ply failure are covered below; no progressive damage
 
   ## Material properties
 Illustrative carbon/epoxy values, not test data for a specific product.
@@ -67,9 +67,6 @@ to about 7e-8 (16 elements per layer), approaching third-order convergence.
 
 Case: inner radius 50 mm, layup [55/-55/90/55/-55] from inside out,
 5 mm per layer, 50 MPa internal pressure, closed ends.
-## Winding angle study
-Ten alternating +a/-a layers (2.5 mm each), inner radius 50 mm,
-50 MPa internal pressure, closed ends. Angle measured from the axis.
 
 ## Discussion of the baseline results
 - **Radial stress** goes from -50 MPa at the inner surface to zero at
@@ -78,6 +75,12 @@ Ten alternating +a/-a layers (2.5 mm each), inner radius 50 mm,
   therefore the stiffness, changes.
 - **Convergence:** the error ratio for each mesh refinement rises from
   about 7.2 to 7.9, approaching the factor of 8 for third order.
+
+
+## Winding angle study
+Ten alternating +a/-a layers (2.5 mm each), inner radius 50 mm,
+50 MPa internal pressure, closed ends. Angle measured from the axis.
+Run with `python angle_study.py`.
 
 ![Winding angle study](angle_study.png)
 
@@ -104,7 +107,7 @@ illustrative values, not a matched dataset for the elastic properties.
 
 ![Failure study](failure_study.png)
 
-| Angle (deg) | Tsai-Wu (MPa) | Max stress (MPa) | Max stress mode |
+| Angle (deg) | Tsai-Wu failure pressure (MPa) | Max stress failure pressure (MPa) | Max stress mode |
 |---|---|---|---|
 | 0 | 18.8 | 15.4 | matrix tension |
 | 30 | 34.2 | 31.5 | matrix tension |
@@ -113,7 +116,7 @@ illustrative values, not a matched dataset for the elastic properties.
 | 75 | 55.0 | 55.6 | matrix tension |
 | 90 | 45.1 | 44.9 | matrix tension |
 
-- Tsai-Wu peaks at 209 MPa at 57 deg; maximum stress reaches 246 MPa
+-Tsai-Wu failure pressure peaks at 209 MPa at 57 deg; maximum stress reaches 246 MPa
   around 54-56 deg, limited by the assumed radial compressive strength.
 - The critical location moves from the inner layer at 55 deg and below
   (tabulated angles) to the outer layer at 60 deg and above.
