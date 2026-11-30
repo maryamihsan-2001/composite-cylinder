@@ -116,13 +116,13 @@ illustrative values, not a matched dataset for the elastic properties.
 | 75 | 55.0 | 55.6 | matrix tension |
 | 90 | 45.1 | 44.9 | matrix tension |
 
--Tsai-Wu failure pressure peaks at 209 MPa at 57 deg; maximum stress reaches 246 MPa
+- Tsai-Wu failure pressure peaks at 209 MPa at 57 deg; maximum stress reaches 246 MPa
   around 54-56 deg, limited by the assumed radial compressive strength.
 - The critical location moves from the inner layer at 55 deg and below
   (tabulated angles) to the outer layer at 60 deg and above.
 - At 50 MPa, Tsai-Wu predicts first-ply failure for angles below about
   36 deg and above about 80 deg.
-- These are first-ply estimates, not burst pressures. This section excludes thermal stress (see below) and progressive damage
+- These are first-ply estimates, not burst pressures. This section excludes thermal stress (see below) and progressive damage.
 
   ## Thermal residual stresses
 Uniform cool-down from 180 C to 20 C (dT = -160 K), assumed stress-free
